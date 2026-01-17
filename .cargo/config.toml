@@ -1,0 +1,11 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+# probe-rs runner (may need MSPM0 target definition)
+runner = "probe-rs run --chip MSPM0G5187"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+
+[env]
+# Disable incremental compilation for embedded (saves flash space)
+CARGO_INCREMENTAL = "0"

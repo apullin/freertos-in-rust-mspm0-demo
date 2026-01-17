@@ -1,0 +1,26 @@
+[package]
+name = "fir-mspm0-blinky"
+version = "0.1.0"
+edition = "2021"
+authors = ["Andrew Pullin"]
+description = "FreeRTOS-in-Rust blinky demo for MSPM0G5187"
+
+[dependencies]
+freertos-in-rust = { version = "0.2", features = [
+    "port-cortex-m0",        # Cortex-M0/M0+ port
+    "heap-4",                # Heap allocator (needed for internal queue)
+    "use-mutexes",           # Enable sync module with safe shims
+    "user-config",           # User provides FREERTOS_CONFIG_CPU_CLOCK_HZ
+]}
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+
+[profile.dev]
+opt-level = "s"
+debug = true
+
+[profile.release]
+opt-level = "s"
+lto = true
+debug = true
